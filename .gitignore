@@ -1,0 +1,14 @@
+# ESP-IDF build output
+firmware/build/
+firmware/sdkconfig.old
+managed_components/
+dependencies.lock
+
+# Host test binaries / objects
+firmware/host/*.exe
+firmware/host/*.o
+
+# Editor / OS cruft
+.vscode/
+.DS_Store
+Thumbs.db
