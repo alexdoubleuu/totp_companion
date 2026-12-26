@@ -12,7 +12,7 @@
  * each platform supply its own HMAC-SHA1:
  *
  *   - host   : firmware/host/hmac_sha1_host.c (portable, self-contained)
- *   - device : a thin wrapper over mbedTLS mbedtls_md_hmac(MBEDTLS_MD_SHA1, ...)
+ *   - device : a thin wrapper over mbedTLS/PSA psa_mac_compute(PSA_ALG_HMAC(SHA-1))
  *
  * Computes HMAC-SHA1(key, msg) and writes the 20-byte tag to out[0..19].
  * key may be NULL when key_len is 0; msg may be NULL when msg_len is 0.
