@@ -28,10 +28,11 @@ See [spec.md §3](docs/spec.md) for rationale.
 | Area | Decision |
 |---|---|
 | MCU | ESP32-C3 (ESP-IDF, BLE 5.0, secure boot + flash encryption, ~5 µA deep sleep) |
-| Display | 1.54" eInk, 200×200, SPI (bistable — the code stays visible at zero power) |
+| Display | 3.7" eInk, 480×280, SPI (bistable — codes stay visible at zero power; paginated multi-account list) |
 | Time source | DS3231 RTC (I²C) as base, corrected over BLE |
 | Power | LiPo + charger + low-quiescent LDO, deep sleep on timeout, button wake |
 | Security | Flash encryption + secure boot; seeds encrypted, never logged |
+| Input | 3 buttons (prev / next / select) — list navigation; all wake from deep sleep |
 
 ## Repository layout
 

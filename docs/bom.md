@@ -16,7 +16,7 @@ Prices are omitted deliberately — they vary a lot by vendor/region and change 
 | Item | Chosen / example part | Qty | Purpose & notes |
 |---|---|---|---|
 | ESP32-C3 dev board | **USB-C** board, e.g. **Seeed XIAO ESP32C3** (well-documented, small) or **ESP32-C3 SuperMini** (cheap) | 1 | USB-C as requested. These use the chip's native USB; read note 2 for the one dev-time quirk and its workaround. |
-| 1.54" eInk module | **Waveshare 1.54inch e-Paper Module** (B/W, 200×200, SPI) | 1 | Pick the **black/white** variant — 3-colour (B/G) variants refresh much slower. |
+| 3.7" eInk module | **Waveshare 3.7inch e-Paper Module** (B/W, 480×280, SPI) | 1 | Upgraded from 1.54" so several accounts fit per page (~10 rows). Pick the **black/white** variant — 3-colour (B/G) variants refresh much slower. Confirm the controller on the module you buy; it sets the init sequence. |
 | Breadboard | half-size, 400 tie-points | 1 | |
 | Jumper wires | M–M DuPont | 1 set | |
 | USB-C cable | USB-C **data** cable (not charge-only) | 1 | power + flash + `monitor` |
@@ -50,7 +50,7 @@ Prices are omitted deliberately — they vary a lot by vendor/region and change 
 
 | Item | Chosen / example part | Qty | Purpose & notes |
 |---|---|---|---|
-| Tactile buttons | 6×6 mm tactile (or low-profile) | 1–3 | Count depends on the account-selection UI — still open (spec §4). |
+| Tactile buttons | 6×6 mm tactile (or low-profile) | 3 | Direction nav for the account list: **prev / next / select**. All three are RTC-GPIO wake sources (spec §3 input decision). |
 | Pin headers | 2.54 mm male/female | set | Breakout + board-to-board. |
 | Custom PCB | — | 1 | Phase 4. |
 | Enclosure | — | 1 | Phase 4, OpenSCAD in `hardware/`. |
@@ -88,9 +88,10 @@ Prices are omitted deliberately — they vary a lot by vendor/region and change 
    100 µA-class LDO (e.g. RT9193, most AMS1117 boards) would *dominate* the standby
    budget. HT7333-A (~3.5 µA) or MCP1700 (~1.6 µA) keep it sane. Note the MCP1700's
    I<sub>q</sub> rises in dropout near end-of-battery.
-4. **eInk behaviour.** Bistable → the code stays visible at zero power (a core reason for
-   the display choice). 1.54" 200×200 panels drive over 4-wire SPI (mode 0); BS1 selects
-   3-/4-wire.
+4. **eInk behaviour.** Bistable → codes stay visible at zero power (a core reason for
+   the display choice). The 3.7" 480×280 panel drives over 4-wire SPI (mode 0); BS1
+   selects 3-/4-wire. Its larger area (~5× the 1.54" panel) costs more energy per full
+   refresh — design for on-demand renders, not continuous refresh.
 5. **Secure element (ATECC608A)** — optional, tracked in spec §4. Do not buy until/unless
    we decide to add it.
 
